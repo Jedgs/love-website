@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Love Heart</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    overflow:hidden;
+}
+
+#heart{
+    position:relative;
+    width:100vw;
+    height:100vh;
+}
+
+.word{
+    position:absolute;
+    color:#ffb6c1;
+    font-family:Arial;
+    font-size:14px;
+    text-shadow:
+        0 0 5px #ff69b4,
+        0 0 10px #ff69b4,
+        0 0 20px #ff69b4;
+    white-space:nowrap;
+}
+</style>
+</head>
+<body>
+
+<div id="heart"></div>
+
+<script>
+
+const heart = document.getElementById("heart");
+const words = [];
+
+function heartPoint(t){
+    return {
+        x:16*Math.pow(Math.sin(t),3),
+        y:13*Math.cos(t)
+          -5*Math.cos(2*t)
+          -2*Math.cos(3*t)
+          -Math.cos(4*t)
+    };
+}
+
+const total = 250;
+
+for(let i=0;i<total;i++){
+
+    let t = (i/total) * Math.PI * 2;
+
+    let p = heartPoint(t);
+
+    let span = document.createElement("span");
+
+    span.className = "word";
+    span.innerHTML = "I Love You";
+
+    heart.appendChild(span);
+
+    words.push({
+        el: span,
+        baseT: t,
+        offset: Math.random()*Math.PI*2
+    });
+}
+
+function animate(){
+
+    let time = Date.now()*0.001;
+
+    words.forEach(w=>{
+
+        let t = w.baseT + Math.sin(time + w.offset)*0.15;
+
+        let p = heartPoint(t);
+
+        let x =
+            innerWidth/2 +
+            p.x*18;
+
+        let y =
+            innerHeight/2 -
+            p.y*18;
+
+        w.el.style.left = x+"px";
+        w.el.style.top = y+"px";
+
+        let glow =
+            0.7 +
+            Math.sin(time*3+w.offset)*0.3;
+
+        w.el.style.opacity = glow;
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
